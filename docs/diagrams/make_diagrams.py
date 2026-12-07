@@ -510,7 +510,7 @@ def frame():
     # controller
     s.rect(ox + 27, oy + PH / 2 - 21, 50, 42, fill=ORANGE, stroke=BLACK, sw=2, rx=4, opacity=0.9)
     s.text(ox + 52, oy + PH / 2 + 5, "ESP32", size=12, weight="bold")
-    s.text(ox + 84, oy + PH / 2 + 5, "check its clearance to the end stile", size=13, anchor="start", fill=RED)
+    s.text(ox + 84, oy + PH / 2 + 5, "on panel 1's IN header, under the end stile (8 mm high, 12 mm gap)", size=13, anchor="start", fill=GREY)
     # key
     ky = oy + H_ + 60
     items = [
