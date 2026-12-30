@@ -122,13 +122,13 @@ full output from 115 V up, so it runs from a US outlet as it comes.
 
 ## 4. Wiring with one Mean Well UHP-500-5
 
-### Mounting (required, not optional)
+### Mounting and cooling
 
-Mean Well's datasheet rates the UHP-500 for its full current only when it's **bolted to an
-aluminum plate 450 × 450 × 3 mm** (or a metal cabinet of that size): centred, flat, with
-thermal grease, using the four M3 holes in the bottom. Without the plate, at 115 V it's good
-for only about 60% (about 48 A). The aluminum backing or frame the panels hang on can be the
-plate if it's that size and the supply has open air around it.
+The supply screws across the frame's first two struts with four M4 x 8 screws and T-nuts
+through its slots (`assembly-guide.md` section 6), with printed hoods over both ends
+(`hardware/README.md`). Mean Well rates it for its full 80 A only when it's bolted to an
+aluminium plate 450 × 450 × 3 mm; without the plate, at 115 V, it's good for about 60%
+(48 A). This wall doesn't use a plate: the firmware setting below keeps it to about 41 A.
 
 ### Terminals (from the datasheet)
 
@@ -139,34 +139,36 @@ plate if it's that size and the supply has open air around it.
 
 Input is 90 to 264 V AC, full output from 110 V up, so no voltage switch to set.
 
-### Parts (in addition to the cord, strip, meters and connectors above)
+### Parts (in addition to the cord, meters and connectors above)
 
 | Part | Quantity | Notes |
 | --- | --- | --- |
-| Aluminum plate 450 × 450 × 3 mm, thermal grease, 4 M3 screws | 1 | Or the wall's frame, if it's that size |
-| Bus bar pair (+ and −), rated 100 A or more | 1 | Or two high-current distribution blocks |
-| 8 AWG wire, red and black, about 0.5 m each | 2 of each | Supply to bus bars, one per terminal pair |
-| 12 AWG wire, red and black | about 3 m each | Bus bars to branches |
-| Inline fuse holder, 12 AWG, with 20 A fuse | 4 | One per branch |
+| The two lever blocks (+5 V and GND), as for two supplies | 2 | No bus bars needed |
+| 12 AWG stranded pure-copper wire, red and black, about 0.5 m per feed | 2 of each | Supply to blocks, one wire per output screw. Not copper-clad aluminium |
+| Fork terminals for 12-10 AWG | 4 | At the supply's screws; bare wire into the levers |
+| Inline blade-fuse holder for 12 AWG, with a 25 A fuse | 2 | One on each +V wire, close to the supply. The 14 AWG holders are too light |
+| 6.3 A slow-blow (T) fuse | 1 | In the inlet: the supply's cold inrush is about 30 A |
 
 ### Diagram
 
 ![Rear wiring, one supply](diagrams/wall-rear-single-supply.svg)
 
-Each branch's bars hold three panels' fork terminals, in the slots with their panel numbers.
-The controller's 2 A-fused lead comes from branch 1's bars.
+- **+5 V block:** one wire from each +V screw, each through its own 25 A fuse, one to the
+  orange input and one to the blue. The halves aren't joined inside, so both wires are needed.
+- **GND block:** one wire from each −V screw, unfused, to its orange and blue inputs.
+- **Panels:** 1 to 6 on the orange halves, 7 to 12 on the blue, as with two supplies. No
+  ground-join wire: the supply's −V screws are joined inside it.
+- **Controller:** its 2 A-fused lead on one +V and one −V screw, beside the block wires.
 
-At full white each branch carries about 12 to 15 A, comfortably inside 12 AWG and a 20 A fuse.
-Use both terminal pairs on the supply (one 8 AWG lead per terminal), not just one pair.
+Firmware: open the console's Settings tab and, under "Power supplies", set **Supplies: 2,
+Amps each: 24, Budget %: 85**, then Save. It's one supply, but its two feeds work like two:
+this keeps each half (its fuse and its block) under about 20 A, and the whole wall under about
+41 A, inside the 48 A the supply gives without a plate. With Supplies at 1, one bright half
+could draw nearly 30 A through one 25 A fuse. The same over the API:
+`PUT /api/settings {"power": {"supplies": 2, "rated_a": 24, "budget_pct": 85}}`.
 
-Firmware: after switching, open the console's Settings tab and, under "Power supplies", set
-**Supplies: 1, Amps each: 80, Budget %: 85**, then Save. The wall then counts all twelve
-panels against one 68 A budget (80 A x 85%), so full white at 100% (about 59 A) is no longer
-dimmed. The same over the API:
-`PUT /api/settings {"power": {"supplies": 1, "rated_a": 80, "budget_pct": 85}}`.
-
-Only use 80 A with the supply bolted to its aluminium plate. Without the plate it is good
-for about 48 A at 115 V: set Amps each to 48 until the plate is fitted. Going back to the two
+If you ever bolt it to the 450 × 450 × 3 mm plate, the supply is good for 80 A, but each feed's
+25 A fuse and 12 AWG wire still limit its half: keep Amps each at 24. Going back to the two
 LRS-100-5s, set Supplies: 2, Amps each: 18, Budget %: 85.
 
 ## 5. Tests
@@ -185,8 +187,8 @@ PLATFORMIO_BUILD_FLAGS="-DWALL_TEST_PATTERN" ../.tools/pio-venv/bin/pio run -e d
 # Current measurements, 18 A supplies (brightness capped at 50% so a stray key can't trip them)
 PLATFORMIO_BUILD_FLAGS="-DWALL_CALIBRATE -DWALL_CALIBRATE_MAX_PCT=50" ../.tools/pio-venv/bin/pio run -e display_dev -t upload
 
-# Current measurements, UHP-500-5 (no cap)
-PLATFORMIO_BUILD_FLAGS="-DWALL_CALIBRATE" ../.tools/pio-venv/bin/pio run -e display_dev -t upload
+# Current measurements, UHP-500-5 without its plate (capped at 70%: about 41 A at full white)
+PLATFORMIO_BUILD_FLAGS="-DWALL_CALIBRATE -DWALL_CALIBRATE_MAX_PCT=70" ../.tools/pio-venv/bin/pio run -e display_dev -t upload
 
 # Serial monitor (keys are sent from here)
 ../.tools/pio-venv/bin/pio device monitor
@@ -221,8 +223,8 @@ rate printed in the serial log at boot.
 Flash the calibration build (capped at 50% on the LRS-100-5s). Clamp the DC clamp meter
 around **that supply's +V feed** (the fused red wire from the supply to the +5 V block). Use
 the +V side: the grounds are joined between the supplies, so return current can split
-between them and the reading would be off. With the UHP-500-5, clamp both 8 AWG +V leads
-together (both inside the jaw). Zero the
+between them and the reading would be off. With the UHP-500-5, clamp each fused +V wire in
+turn: the orange half's goes in the Supply A column, the blue half's in Supply B. Zero the
 clamp meter (DC zero button) before each reading.
 
 For each line in the table, set the pattern and brightness, wait 10 seconds, and read:
@@ -236,7 +238,7 @@ Watch for flicker or the wall blinking off and on: that's the supply's overload 
 
 ### Test 5: heat soak (30 minutes)
 
-- LRS-100-5s: white at 50%. UHP-500-5: white at 100%.
+- LRS-100-5s: white at 50%. UHP-500-5: white at 70%.
 - After 30 minutes, check: no flicker; farthest-panel voltage still 4.8 V or more (if not,
   turn V.ADJ up a little, no higher than 5.3 V at the supply); the supply case is hot but
   you can keep a hand on it for a few seconds. With the UHP-500-5, the case must stay
@@ -258,7 +260,7 @@ photo or video are on screen.
 | 4 | white | 50% | | | | |
 | 5 | mid grey | 50% | | | | |
 | 6 | red | 50% | | | | |
-| 7 | white | 100% | | | | **UHP-500-5 only** |
+| 7 | white | 70% | | | | **UHP-500-5 only** |
 | 8 | PR whiteboard | planned | | | | test 6 |
 | 9 | brightest photo | planned | | | | test 6 |
 | 10 | after 30 min soak | | | | | test 5 |
@@ -266,7 +268,7 @@ photo or video are on screen.
 ### Reading the results
 
 - **Per-panel full-white current** ≈ line 4 (white at 50%) × 2 ÷ 6 for each LRS-100-5, or line
-  7 ÷ 12 for the UHP-500-5. Lines 2 to 4 show whether current rises in a straight line with
+  7 ÷ 0.7 ÷ 6 for each half on the UHP-500-5. Lines 2 to 4 show whether current rises in a straight line with
   brightness. If line 4 isn't about 2.5 × line 2, the doubling is an estimate, so say so.
 - **Keep the LRS-100-5s** if your real content (lines 8 and 9) at your planned brightness
   stays under about 15 A per supply. The limiter takes care of rare bright frames.

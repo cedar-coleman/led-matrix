@@ -113,10 +113,23 @@ without connecting them. Full steps in `power-wiring-guide.md` section 3.
 
 ![Rear wiring, one supply](diagrams/wall-rear-single-supply.svg)
 
-One 8 AWG lead per output terminal (two +V, two −V) to a pair of **main bus bars** rated
-100 A, then four branches of three panels: 12 AWG with a **20 A fuse** each, to small branch
-bars where the panels' forks screw on. After switching, set Settings → Power supplies to
-1 supply, 80 A, 85% (details in `power-wiring-guide.md` section 4).
+The same two lever blocks as with two supplies, with the supply's two output pairs taking the
+places of supplies A and B:
+
+1. Each **+V** screw through its own **25 A blade fuse**, close to the supply, to one half of
+   the **+5 V block**: one to the orange half, the other to the blue half. 12 AWG, stranded
+   pure copper (not copper-clad aluminium), fork terminals at the supply, bare into the levers.
+2. Each **−V** screw to the same half of the **GND block**, 12 AWG, unfused. Use both wires on
+   each block: its halves are isolated, so one wire would feed only six panels. No separate
+   ground-join wire: the supply's two −V screws are already joined inside.
+3. Panels as in the two-supply layout: 1 to 6 on the orange halves, 7 to 12 on the blue.
+4. The controller's 2 A-fused lead on one +V and one −V screw, beside the block wires.
+5. AC from the inlet box (switch, **6.3 A slow-blow** fuse: the supply's cold inrush is about
+   30 A) to TB1: L, N and earth.
+6. Settings → Power supplies: **2 supplies, 24 A each, 85%**. It's one supply, but this keeps
+   each half (and its fuse and block) under about 20 A, and the total about 41 A, inside the
+   48 A the supply gives without its aluminium plate (details in `power-wiring-guide.md`
+   section 4).
 
 ## 6. Mounting and cooling
 
@@ -127,9 +140,9 @@ bars where the panels' forks screw on. After switching, set Settings → Power s
 ![2020 frame](diagrams/frame.svg)
 
 A flat ladder of 2020, all in one plane directly behind the panels: two end stiles, two seam
-rails between them, and two short struts between the rails. Printed blocks hold it 45 mm off
-the wall, and the supplies and the power blocks ride on the back of the lower rail in that
-gap, so nothing shows below or beside the screen. It takes four 48 in lengths.
+rails between them, and three short struts between the rails. Printed blocks hold it 45 mm off
+the wall; the supply rides on two of the struts and the power blocks on the back of the lower
+rail, in that gap, so nothing shows below or beside the screen. It takes four 48 in lengths.
 
 **Why it is built this way.** Each mount carries its share of the panels' weight at the
 distance from the frame's face to the panels' centre of mass: about 20 mm with the frame
@@ -144,13 +157,15 @@ made for.
   in from the top and bottom, so they don't show. The frame is 1260 mm wide.
 - **Seam rails:** 2020, 48 in (1220 mm), uncut, centred on the two row seams, butted between
   the end stiles.
-- **Struts:** 2020, 140 mm, between the seam rails, with their left edges 415 and 845 mm from
-  the wall's left edge (seen from behind). They tie the rails at a fixed spacing. **Not on
-  the vertical seams:** each row's HUB75 ribbons cross the seams at mid-height, and the frame
-  is only 12 mm behind the panel backs. These two spots are clear of every ribbon, header and
-  power socket.
-- **Corner brackets:** two at each joint, in the inside corners, bolted into the side slots
-  of the two pieces they join: 8 for the rail-stile joints, 4 for the struts.
+- **Struts:** 2020, 140 mm, between the seam rails, centred 505, 731 and 855 mm from the
+  wall's left edge (seen from behind; left edges 495, 721 and 845 mm). They tie the rails at a
+  fixed spacing, and the first two, 226 mm apart between centres, carry the UHP-500-5 across
+  its four mounting slots. **Not on the vertical seams:** each row's HUB75 ribbons cross the
+  seams at mid-height, and the frame is only 12 mm behind the panel backs. These three spots
+  are clear of every ribbon, header and power socket. Cut all three to exactly the same
+  length: one that's long or short bows the rails.
+- **Corner brackets:** in the inside corners, bolted into the side slots of the two pieces
+  they join: two at each rail-stile joint (8), one at each end of each strut (6).
 - **Junction mounts** (printed parts in [`hardware/`](../hardware/README.md)). Each panel has
   six M3 posts on its back (brass inserts): one near each corner and one at the middle of
   each long edge. Measured with a caliper, the plastic back stops about 2 mm short of the
@@ -235,17 +250,17 @@ made for.
     resting on the wall.
 
   ![Wall blocks](diagrams/wall-blocks.png)
-- **Power on the lower rail's back**, between the mount screws, as in
-  [the mounting drawing](diagrams/mounting.svg): supply A 180 to 309 mm from the wall's left
-  edge (seen from behind), the two blocks 656 to 784 mm, supply B 980 to 1109 mm. Panel leads
-  run from each panel's socket back into the gap and along to the blocks: all under about
-  0.7 m.
+- **Power:** the UHP-500-5 across the first two struts, between the seam rails (502 to 734 mm
+  from the wall's left edge, seen from behind, AC end on the left), and the two blocks on the
+  lower rail's back, 656 to 784 mm, between the mount screws and just below the supply's DC
+  end, as in [the mounting drawing](diagrams/mounting.svg). Panel leads run from each panel's
+  socket back into the gap and along to the blocks: all under about 0.7 m.
 
 | Cut list (4 x 48 in 2020) | Quantity | Length |
 | --- | --- | --- |
 | Seam rail | 2 | 1220 mm (uncut) |
 | End stile | 2 | 470 mm (both from one length) |
-| Strut | 2 | 140 mm (from the fourth length; with careful cuts, from the third length's offcut instead, with 465 mm stiles) |
+| Strut | 3 | 140 mm (from the fourth length, or one from an offcut) |
 
 | Hardware | Quantity |
 | --- | --- |
@@ -255,9 +270,12 @@ made for.
 | M3 x 10 socket head screws into the panels' posts (no washers: the mounts are counterbored) | 48 (64) |
 | M5 x 25 socket head screws and washers (frame into each fixed mount's insert) | 14 (22) |
 | M5 x 30 socket head screws and M5 drop-in T-nuts (wall blocks into the end stiles) | 6 |
-| M5 drop-in T-nuts and short M5 screws (supply adapters to the rail) | 4 |
+| M4 x 8 screws and M4 drop-in T-nuts (supply to the struts, 4; hood ears, 4) | 8 |
+| Supply hoods and inlet box (`hardware/stl`), PETG: hood_ac, hood_dc, inlet_box, inlet_lid | 1 each |
+| M5 x 8 screws and M5 drop-in T-nuts (inlet box to an end stile) | 2 |
+| M3 x 8 screws (inlet box lid, into the plastic) | 4 |
 | M3 drop-in T-nuts for 2020 and M3 x 8 screws (power blocks to the rail) | 4 |
-| Right-angle 2020 corner brackets with their T-nuts and screws | 12 |
+| Right-angle 2020 corner brackets with their T-nuts and screws | 14 |
 | Pan-head wall screws (#8 or #10) with anchors rated well above 10 kg | 2 |
 
 **Test-fit first.** The post spacing comes from caliper photos, good to a few tenths of a
@@ -284,9 +302,9 @@ What Mean Well's datasheet says about them:
 **No extra plate is needed.** Mean Well rates the LRS-100 as it comes ("cooling by free air
 convection"; the derating above is for the supply alone), and its metal case is the heat
 sink. The 360 x 360 x 1 mm metal plate in the datasheet's notes is for EMC testing, not
-cooling. (The UHP-500-5 is different: it does need its plate, see below.)
+cooling. (The UHP-500-5 needs a plate only for its full 80 A, see below.)
 
-Recommended mount, as in the drawings:
+With two LRS-100-5s, mount them like this (the drawings show the UHP-500-5):
 
 1. **On the back of the lower seam rail**, between the mount screws (supply A 180 to 309 mm,
    supply B 980 to 1109 mm from the wall's left edge, seen from behind), in the 45 mm between
@@ -329,11 +347,30 @@ runs well under 10 A per supply, so there's plenty of margin; the 30-minute heat
 
 ### UHP-500-5
 
-Mean Well rates it for its full 80 A only when it's **bolted to an aluminium plate 450 x 450
-x 3 mm**, centred, with thermal grease, using the four M3 holes in its base. Without the
-plate it is good for about 60% at 115 V. It doesn't fit behind the panels: mount it on
-the wall beside or below the screen, with an air gap behind it and clear air around it, and
-run 8 AWG to the wall.
+What Mean Well's datasheet says about it:
+
+| Fact | Value |
+| --- | --- |
+| Size, weight | 232 x 81 x 31 mm, 0.9 kg |
+| Cooling | free air convection, no fan |
+| Mounting | 4 open-ended slots, 4.2 mm, 226 x 63 mm apart, 3 mm in from the ends |
+| Output | 80 A bolted to a 450 x 450 x 3 mm aluminium plate; without it, 60% at 115 V (48 A) |
+| Terminals | TB1 (AC): L, N, earth at one end; TB2/TB3 (DC): two −V, two +V at the other |
+
+Recommended mount, as in the drawings:
+
+1. **Across the first two struts** (centres 505 and 731 mm), between the seam rails, base on
+   the struts' backs: an **M4 x 8 screw into a T-nut** through each of the four slots, the
+   supply centred on the struts. AC end on the left, towards the inlet box.
+2. **No plate.** The wall's firmware limit (2 supplies x 24 A at 85%, about 41 A) stays inside
+   the 48 A it gives without one.
+3. **Clearance:** about 14 mm from its mesh top to the wall, and about 11 mm above the hoods.
+   Keep the mesh clear.
+4. **Hoods** over both ends (`hood_ac`, `hood_dc`): each drops on after the wiring and screws
+   into the strut under that end with two more M4 x 8 screws and T-nuts. See
+   `hardware/README.md`.
+5. **Heat test:** run the 30-minute test in `power-wiring-guide.md` with the wall hung; the
+   case should stay below about 80 C.
 
 ## 7. Check before closing it up
 
@@ -350,7 +387,7 @@ run 8 AWG to the wall.
 ## 8. Parts list with Amazon links
 
 Quantities are for the two LRS-100-5 supplies and the 2020 frame; the UHP-500-5
-differences are at the end. These are listings found by search, not products I have
+differences, the build as it stands, are at the end. These are listings found by search, not products I have
 tested: specs are the sellers' claims, and prices and stock change, so check each listing's
 size and contents before ordering. Links reused from DJDevon3's build are marked.
 
@@ -370,7 +407,7 @@ size and contents before ordering. Links reused from DJDevon3's build are marked
 
 | Part | For | Qty | Link | Check |
 | --- | --- | --- | --- | --- |
-| 2020 extrusion, 48 in (1220 mm), with right-angle corner brackets | 2 seam rails, 2 end stiles (470 mm), 2 struts (140 mm) | 4 lengths, 12 brackets | your 4 x 48 in set | Cut square with a metal-cutting blade; the struts' length sets the rails' spacing |
+| 2020 extrusion, 48 in (1220 mm), with right-angle corner brackets | 2 seam rails, 2 end stiles (470 mm), 3 struts (140 mm) | 4 lengths, 14 brackets | your 4 x 48 in set | Cut square with a metal-cutting blade; the struts' length sets the rails' spacing |
 | M5 drop-in T-nuts for 2020, and M5 x 30 and short M5 screws | Wall blocks into the end stiles (6), supply adapters onto the rail (4) | 1 pack | any 2020 supplier | |
 | M3 drop-in T-nuts for 2020, and M3 x 8 screws | Power blocks onto the rail | 4 | any 2020 supplier | The blocks' 4 mm holes take M3 |
 | Pan-head wall screws (#8 or #10, head 9.5 mm or less) and anchors rated well above 10 kg | The two keyhole hangers | 2 | any hardware store | Into studs where you can |
@@ -384,18 +421,22 @@ size and contents before ordering. Links reused from DJDevon3's build are marked
 ### If you move to one UHP-500-5
 
 - The supply: [Mean Well UHP-500R-5 on Amazon](https://www.amazon.com/dp/B07ZJCSF65), or the UHP-500-5 from a distributor (TRC Electronics, Digi-Key).
-- Bus bars: 5 pairs (one main pair plus one per branch), in place of the two DIN blocks: one
-  supply's 60 A and more needs a heavier distribution point.
-- Aluminium plate: 450 x 450 x 3 mm, as Mean Well requires for this supply: a 24 x 24 in 1/8 in 6061 sheet, cut down.
-- 8 AWG wire, red and black, about 1 m each, and 8 AWG ring terminals for the supply-to-main-bus leads.
-- Thermal grease between the supply and its plate.
+- The same two lever blocks: no bus bars and no 8 AWG wire.
+- 12 AWG stranded pure-copper wire, red and black (silicone insulation is easiest), about 0.5 m
+  of each per feed: four feeds, supply to blocks. Fork terminals for 12-10 AWG at the supply.
+- Inline blade-fuse holders rated for 12 AWG, with 25 A fuses: 2, one on each +V feed. The
+  kit's 14 AWG holders are too light.
+- 6.3 A slow-blow (T) fuse for the inlet.
+- No aluminium plate, as long as the firmware stays at 2 supplies x 24 A.
+- No supply adapters or M3 x 6 screws: the supply screws straight to the struts.
 
 ## Knowns and unknowns
 
 Known (from datasheets, schematics and source):
 - LRS-100-5 terminals, size, mounting holes, derating and full-range input: Mean Well's
   datasheet (2025-04-07).
-- UHP-500-5 plate requirement and terminals: Mean Well's datasheet (2024-03-12).
+- UHP-500-5 size, mounting slots, output without its plate (60% at 115 V) and terminals:
+  Mean Well's datasheet (2024-03-12).
 - Waveshare board: socket that plugs onto the panel, 5 V level shifting, USB and
   screen-power terminals, size and holes: Waveshare's schematic and drawing on GitHub.
 - Chain order: the HUB75 library's `CHAIN_TOP_RIGHT_DOWN`, checked pixel for pixel by the

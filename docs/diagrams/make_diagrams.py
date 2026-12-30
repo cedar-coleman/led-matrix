@@ -237,51 +237,68 @@ def rear_two_supplies():
 
 
 def rear_single_supply():
-    s = Svg(1720, 1180)
+    """One UHP-500-5 feeding the same two lever blocks as the two-supply layout: each +V screw
+    through its own 25 A fuse to one half of the +5 V block, each -V screw to the same half of
+    the GND block."""
+    s = Svg(1600, 1300)
     ox, oy = 160, 90
     s.text(800, 40, "Rear view: one Mean Well UHP-500-5 (as seen standing behind the wall)", size=26, weight="bold")
-    draw_wall(s, ox, oy, tag=lambda n: f"lead to branch {(n - 1) // 3 + 1}, slot {n}", single=True)
-    pos = {}
-    for row in range(ROWS):
-        for bcol in range(COLS):
-            pos[chain_number(bcol, row)] = (bcol, row)
-    groups = [(1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11, 12)]
-    gy = oy + 3 * PH + 60
-    gx = [ox + 10 + i * 320 for i in range(4)]
-    for gi, g in enumerate(groups):
-        bus(s, gx[gi], gy, f"Branch {gi + 1}: panels {g[0]}-{g[-1]}", 3, g[0])
-    # main bus bars: + on top, GND below, spanning the wall so each branch feeds straight down
-    my = oy + 3 * PH + 230
-    mx0, mx1 = ox + 10, ox + 4 * PW - 10
-    s.rect(mx0, my, mx1 - mx0, 22, fill="#f6c6c6", stroke=RED, sw=2, rx=3)
-    s.rect(mx0, my + 34, mx1 - mx0, 22, fill="#d9d9d9", stroke=BLACK, sw=2, rx=3)
-    s.text(mx0 - 8, my + 17, "+5 V", size=14, anchor="end", fill=RED)
-    s.text(mx0 - 8, my + 51, "GND", size=14, anchor="end")
-    s.text((mx0 + mx1) / 2, my + 80, "Main bus bars (rated 100 A)", size=16, weight="bold")
-    for gi in range(4):
-        fx = gx[gi] + 166  # just right of each branch's bars
-        # + : main + bus -> 20 A fuse -> branch + bar (enters from the right end)
-        s.line([(fx, my), (fx, gy + 11), (gx[gi] + 142, gy + 11)], stroke=RED, sw=4)
-        s.rect(fx - 10, gy + 92, 20, 40, fill=FUSE, stroke=BLACK, sw=2, rx=4)
-    s.text(gx[0] + 186, gy + 118, "20 A fuse per branch, 12 AWG", size=14, anchor="start")
-    s.text(ox + 640, gy + 160, "Each branch's black GND wire runs next to its red one, from the branch GND bar to the main GND bar.",
-           size=14, fill=GREY)
-    # the supply, with one 8 AWG lead per output terminal, entering the bus bars from the right end
-    uy = my + 130
-    ux = ox + 300
-    s.rect(ux, uy, 232 * 2.2, 81 * 1.4, fill="#eeeeee", stroke=BLACK, sw=2, rx=4)
-    s.text(ux + 255, uy + 50, "Mean Well UHP-500-5  (5 V 80 A)", size=20, weight="bold")
-    s.text(ux + 255, uy + 76, "bolted to a 450 x 450 x 3 mm aluminium plate", size=15, fill=GREY)
-    s.text(ux + 255, uy + 98, "TB2/TB3: 1,2 = -V   3,4 = +V    TB1: 1 L, 2 N, 3 earth", size=14, fill=GREY)
-    tx = ux + 232 * 2.2
-    for k, (col, ty) in enumerate(((RED, my + 6), (RED, my + 16), (BLACK, my + 40), (BLACK, my + 50))):
-        y0 = uy + 20 + k * 22
-        s.line([(tx, y0), (mx1 + 40 + k * 14, y0), (mx1 + 40 + k * 14, ty), (mx1, ty)], stroke=col, sw=5)
-    s.text(mx1 + 110, uy + 30, "8 AWG, short:", size=14, anchor="start")
-    s.text(mx1 + 110, uy + 48, "one lead per", size=14, anchor="start")
-    s.text(mx1 + 110, uy + 66, "output terminal", size=14, anchor="start")
-    legend(s, 160, 1080, [(BLUE, None, "HUB75 ribbon (20 cm)"), (BLUE, "10,6", "HUB75 ribbon (30 cm)"), (RED, None, "+5 V"),
-                           (BLACK, None, "GND")])
+    draw_wall(s, ox, oy, tag=lambda n: f"to output {n}")
+    plate_y = oy + 3 * PH + 175
+    s.rect(ox - 20, plate_y - 20, 4 * PW + 40, 420, fill="#f4f4f4", stroke=GREY, sw=2, dash="8,6")
+    s.text(ox + 4 * PW + 10, plate_y + 5, "supply on the struts, blocks on the lower seam rail (drawn below the wall to keep it readable)",
+           size=16, anchor="end", fill=GREY)
+    bx = ox + 360
+    yp = din_block(s, bx, plate_y + 20, "+5 V block", RED)
+    yg = din_block(s, bx, plate_y + 90, "GND block", BLACK)
+    rx = bx + 254
+    # the supply: AC block on its left end, DC block on its right end
+    ux, uy, uw, uh = ox + 200, plate_y + 200, 232 * 2.0, 81 * 1.6
+    s.rect(ux, uy, uw, uh, fill="#eeeeee", stroke=BLACK, sw=2, rx=4)
+    s.text(ux + uw / 2, uy + 50, "Mean Well UHP-500-5 (5 V, 80 A)", size=20, weight="bold")
+    s.text(ux + uw / 2, uy + 76, "48 A without its plate: set 2 supplies x 24 A", size=15, fill=GREY)
+    s.text(ux + uw / 2, uy + 100, "hoods over both ends (hardware/power_covers.py)", size=14, fill=GREY)
+    for i, (lab, col) in enumerate((("L", GREY), ("N", GREY), ("⏚", "#2b9348"))):
+        ty = uy + 30 + i * 30
+        s.rect(ux + 6, ty - 9, 26, 18, fill="white", stroke=col, sw=1.5)
+        s.text(ux + 19, ty + 4, lab, size=12, fill=col)
+        s.line([(ux + 6, ty), (ux - 90, ty)], stroke=col, sw=3)
+    s.text(ux - 94, uy + 65, "to the inlet box", size=13, anchor="end", fill=GREY)
+    s.text(ux - 94, uy + 83, "(switch, 6.3 A T fuse)", size=13, anchor="end", fill=GREY)
+    term = {}
+    for i, (lab, col) in enumerate((("-V", BLACK), ("-V", BLACK), ("+V", RED), ("+V", RED))):
+        ty = uy + 22 + i * 28
+        s.rect(ux + uw - 32, ty - 9, 26, 18, fill="white", stroke=col, sw=1.5)
+        s.text(ux + uw - 19, ty + 4, lab, size=11, fill=col)
+        term[i] = ty
+    ex = ux + uw - 6
+    # +V 1 -> 25 A fuse -> orange input (left); +V 2 -> 25 A fuse -> blue input (right)
+    s.line([(ex, term[2]), (ex + 30, term[2]), (ex + 30, plate_y + 170), (bx - 40, plate_y + 170), (bx - 40, yp), (bx - 14, yp)],
+           stroke=RED, sw=5)
+    s.rect(bx + 30, plate_y + 160, 46, 20, fill=FUSE, stroke=BLACK, sw=2, rx=4)
+    s.text(bx + 53, plate_y + 196, "25 A", size=13)
+    s.line([(ex, term[3]), (ex + 60, term[3]), (ex + 60, yp), (rx, yp)], stroke=RED, sw=5)
+    s.rect(ex + 50, yp + 40, 20, 46, fill=FUSE, stroke=BLACK, sw=2, rx=4)
+    s.text(ex + 76, yp + 68, "25 A", size=13, anchor="start")
+    # -V 1 -> GND orange input (left); -V 2 -> GND blue input (right): no fuses
+    s.line([(ex, term[0]), (ex + 15, term[0]), (ex + 15, plate_y + 150), (bx - 25, plate_y + 150), (bx - 25, yg), (bx - 14, yg)],
+           stroke=BLACK, sw=5)
+    s.line([(ex, term[1]), (ex + 45, term[1]), (ex + 45, yg), (rx, yg)], stroke=BLACK, sw=5)
+    s.text(ex + 100, uy + 40, "12 AWG, one wire per screw;", size=14, anchor="start")
+    s.text(ex + 100, uy + 58, "25 A fuses near the supply,", size=14, anchor="start")
+    s.text(ex + 100, uy + 76, "on the +V wires only", size=14, anchor="start")
+    # controller lead
+    s.text(ox - 150, oy + 3 * PH + 100, "Board 5 V lead:", size=14, anchor="start", fill=ORANGE, weight="bold")
+    s.text(ox - 150, oy + 3 * PH + 118, "one +V and one -V", size=14, anchor="start", fill=ORANGE)
+    s.text(ox - 150, oy + 3 * PH + 136, "screw, 2 A fuse", size=14, anchor="start", fill=ORANGE)
+    s.line([(ex, term[2] + 6), (ex + 8, term[2] + 6), (ex + 8, uy + uh + 20), (ox - 40, uy + uh + 20), (ox - 40, oy + PH / 2 + 30),
+            (ox + 52 - 25, oy + PH / 2 + 15)], stroke=ORANGE, sw=3, dash="6,4")
+    legend(s, 1200, 1170, [(BLUE, None, "HUB75 ribbon (20 cm, in a row)"), (BLUE, "10,6", "HUB75 ribbon (30 cm, row to row)"),
+                           (RED, None, "+5 V (panel lead / feed)"), (BLACK, None, "GND")])
+    s.text(160, 1250, "Each panel's own lead: plug into its 5 V socket; red wire into the + block, black into the GND block, both at the",
+           size=15, anchor="start", fill=GREY)
+    s.text(160, 1270, "output with that panel's number. Orange halves = panels 1-6, blue halves = panels 7-12, each on its own +V wire and fuse.",
+           size=15, anchor="start", fill=GREY)
     s.save("wall-rear-single-supply.svg")
 
 
@@ -364,8 +381,10 @@ def panel_detail():
 RAIL_L = 1220             # 48 in of 2020, uncut, between the end stiles
 STILES = (10, 1250)       # end stiles' left edges: the frame is 1260 mm wide, 10 mm in each side
 STILE_Y, STILE_L = 5, 470
-STRUTS = (415, 845)       # struts' left edges, between the seam rails, clear of the ribbons
-SUPPLY_X = (180, 980)     # supplies' left edges on the lower seam rail's back
+STRUTS = (495, 721, 845)  # struts' left edges, between the seam rails, clear of the ribbons
+SUPPLY_X = 502            # the UHP-500-5's left end, across the first two struts (226 mm apart)
+SUPPLY_L, SUPPLY_W = 232, 81
+SUPPLY_CY = 240           # centred between the seam rails
 BLOCKS_X = 656            # the two power blocks side by side from here
 BLOCK_T = 45              # wall blocks: the gap between the wall and the frame
 EDGE_INSERT = 17          # corner and top/bottom mounts' inserts from the wall's top or bottom edge
@@ -389,7 +408,7 @@ def mounting():
         s.rect(wx + 45, yy - 10, 20, 20, fill="#aeb6bf", stroke=BLACK, sw=2)
         s.rect(wx + 65, yy - 13, 9, 26, fill=ORANGE, stroke=BLACK, sw=1.5)
     s.rect(wx + 74, top + 10, 15, 510, fill="#333", stroke=BLACK, sw=2)
-    s.rect(wx + 9, top + 302, 33, 97, fill="none", stroke=BLACK, sw=2, dash="4,3")
+    s.rect(wx + 9, top + 222, 33, 86, fill="none", stroke=BLACK, sw=2, dash="4,3")
     for k in range(3):
         s.line([(wx + 5, top + 540 - k * 180), (wx + 5, top + 470 - k * 180)], stroke=TEAL, sw=2, arrow=True)
         s.line([(wx + 99, top + 500 - k * 180), (wx + 99, top + 440 - k * 180)], stroke="#e07a5f", sw=2, arrow=True)
@@ -404,7 +423,7 @@ def mounting():
     callout(wx + 55, top + 180, top + 150, "seam rail (2020), directly behind the panels")
     callout(wx + 69, top + 185, top + 190, "junction mount, 12 mm: M5 x 25 from the frame's back into its insert")
     callout(wx + 81, top + 250, top + 230, "LED panels, face out (about 15 mm deep)")
-    callout(wx + 25, top + 360, top + 290, "supply on the lower seam rail's back (dashed)")
+    callout(wx + 25, top + 265, top + 290, "supply on the struts' backs, between the rails (dashed)")
     callout(wx + 99, top + 430, top + 330, "warm air off the panels' backs", "#e07a5f")
     callout(wx + 5, top + 520, top + 370, "cooler air in at the bottom, up behind the frame and past the supplies", TEAL)
     s.text(310, top + 420, "Wall to panel face: about 93 mm. Nothing below or beside the screen.", size=15, anchor="start")
@@ -412,16 +431,16 @@ def mounting():
     # the lower seam rail seen from behind
     px, py = 1000, 120
     sc = 0.5
-    s.text(px + 300, py - 20, "Lower seam rail from behind (half scale)", size=18, weight="bold")
+    s.text(px + 300, py - 20, "Supply and lower seam rail from behind (half scale)", size=18, weight="bold")
     f = lambda x: px + (x - STILES[0]) * sc
     s.rect(f(STILES[0] + 20), py + 80, RAIL_L * sc, 10, fill="#aeb6bf", stroke="#3d4650", sw=1.5)
     for x in STILES:
         s.rect(f(x), py + 20, 10, 130, fill="#c9ced6", stroke="#5c6670", sw=1.5)
     for x in STRUTS:
         s.rect(f(x), py + 20, 10, 60, fill="#c9ced6", stroke="#5c6670", sw=1.5)
-    for i, x in enumerate(SUPPLY_X):
-        s.rect(f(x), py + 85 - 24, 129 * sc, 48, fill="#f8f8f8", stroke=BLACK, sw=1.5, rx=3, opacity=0.9)
-        s.text(f(x) + 32, py + 55, f"Supply {'AB'[i]}", size=12, weight="bold")
+    sy0 = py + 85 - (320 - SUPPLY_CY + SUPPLY_W / 2) * sc
+    s.rect(f(SUPPLY_X), sy0, SUPPLY_L * sc, SUPPLY_W * sc, fill="#f8f8f8", stroke=BLACK, sw=1.5, rx=3, opacity=0.9)
+    s.text(f(SUPPLY_X) + SUPPLY_L * sc / 2, sy0 + SUPPLY_W * sc / 2 + 4, "UHP-500-5", size=12, weight="bold")
     s.rect(f(BLOCKS_X), py + 75, 64, 20, fill="#fde3c4", stroke=BLACK, sw=1.5)
     s.text(f(BLOCKS_X) + 32, py + 55, "blocks", size=12, weight="bold")
     for x in (STILE_CX, 320, 640, 960, 1280 - STILE_CX):
@@ -430,14 +449,14 @@ def mounting():
         s.circle(f(x), py + 85, 4, fill="white", stroke=ORANGE)
     notes = [
         "Positions from the wall's left edge, seen from behind:",
-        "supply A 180-309 mm, blocks 656-784 mm, supply B 980-1109 mm.",
-        "Each sits between mount screws (orange), clear of the struts.",
-        "Supplies: base bolted to an adapter (2 x M3, at most 3 mm into the case),",
-        "adapter to the rail's rear slot with M5 T-nuts.",
+        "struts 505, 731 and 855 mm (centres); supply 502-734 mm, between the rails;",
+        "blocks 656-784 mm on the lower rail, between mount screws (orange).",
+        "Supply: four M4 screws through its slots into T-nuts in the two left struts.",
+        "Hoods over both ends; their ears screw into the same struts.",
         "Blocks: M3 screws through their 4 mm holes into M3 T-nuts.",
-        "Fuses: inline on each +V feed, close to the supply.",
-        "AC: a switched IEC inlet on an end stile near the bottom, or a cord",
-        "with an inline switch; cover the supplies' AC terminals.",
+        "Fuses: 25 A inline on each +V feed, close to the supply.",
+        "AC: the switched, fused IEC inlet in its printed box on an end stile,",
+        "near the bottom (hardware/README.md).",
     ]
     for i, t in enumerate(notes):
         s.text(px, py + 180 + i * 24, t, size=14, anchor="start", weight="bold" if i == 0 else "normal")
@@ -470,7 +489,7 @@ def frame():
             yy = oy + y + sy * 10
             s.add(f'<polygon points="{ox + x},{yy} {ox + x + d * 12},{yy} {ox + x},{yy + sy * 12}" fill="#666"/>')
     for x in STRUTS:
-        for sx, xx in ((-1, x), (1, x + 20)):
+        for sx, xx in ((-1, x),):
             for y, sy in ((PH + 10, 1), (2 * PH - 10, -1)):
                 s.add(f'<polygon points="{ox + xx},{oy + y} {ox + xx + sx * 12},{oy + y} {ox + xx},{oy + y + sy * 12}" '
                       'fill="#666"/>')
@@ -483,9 +502,13 @@ def frame():
             s.text(ox + bcol * PW + PW / 2, oy + row * PH + 50, f"panel {n}", size=16, fill=GREY)
     # supplies and blocks on the lower seam rail's back (wall side)
     ly = oy + 2 * PH
-    for i, x in enumerate(SUPPLY_X):
-        s.rect(ox + x, ly - 48, 129, 97, fill="#f8f8f8", stroke=BLACK, sw=2, rx=4, opacity=0.9)
-        s.text(ox + x + 64, ly - 22, f"Supply {'AB'[i]}", size=14, weight="bold")
+    s.rect(ox + SUPPLY_X, oy + SUPPLY_CY - SUPPLY_W / 2, SUPPLY_L, SUPPLY_W, fill="#f8f8f8", stroke=BLACK, sw=2,
+           rx=4, opacity=0.9)
+    s.text(ox + SUPPLY_X + SUPPLY_L / 2, oy + SUPPLY_CY + 5, "UHP-500-5 (on the struts)", size=14, weight="bold")
+    for x, w, t in ((SUPPLY_X - 24, 24, "AC"), (SUPPLY_X + SUPPLY_L, 34, "DC")):   # terminal hoods
+        s.rect(ox + x, oy + SUPPLY_CY - SUPPLY_W / 2 - 3, w, SUPPLY_W + 6, fill="none", stroke=TEAL, sw=1.5,
+               dash="4,3")
+        s.text(ox + x + w / 2, oy + SUPPLY_CY - SUPPLY_W / 2 - 8, t, size=12, fill=TEAL)
     for k, col in enumerate((RED, BLACK)):
         bx = ox + BLOCKS_X + k * 66
         s.rect(bx, ly - 20, 32, 39, fill="#fde3c4", stroke=col, sw=2, rx=2)
@@ -523,12 +546,12 @@ def frame():
         (lambda x, y: s.rect(x - 11, y - 12, 22, 24, fill="none", stroke=TEAL, sw=2, dash="5,3"),
          f"printed wall blocks, {BLOCK_T} mm, behind the end stiles: keyhole hanger at the top, bumper at the bottom"),
         (lambda x, y: s.add(f'<polygon points="{x - 8},{y + 8} {x + 8},{y + 8} {x - 8},{y - 8}" fill="#666"/>'),
-         "corner bracket (12): 2 at each rail-stile joint, 2 at each end of each strut"),
+         "corner bracket (14): 2 at each rail-stile joint, 1 at each end of each strut"),
     ]
     for i, (draw, text) in enumerate(items):
         draw(ox + 10, ky + i * 32)
         s.text(ox + 30, ky + i * 32 + 5, text, size=15, anchor="start")
-    s.text(ox, ky + 5 * 32 + 10, "4 x 48 in 2020: 2 seam rails (1220, uncut), 2 end stiles (470), 2 struts (140). "
+    s.text(ox, ky + 5 * 32 + 10, "4 x 48 in 2020: 2 seam rails (1220, uncut), 2 end stiles (470), 3 struts (140). "
            "Frame 1260 mm wide, 10 mm inside the wall each side.", size=15, anchor="start")
     # side section through a seam at an end stile
     sx, sy = 1460, 120
@@ -541,12 +564,12 @@ def frame():
     for yy in (sy + 190, sy + 350):
         s.rect(x + 65, yy - 13, 9, 26, fill=ORANGE, stroke=BLACK, sw=1.5)
     s.rect(x + 74, sy + 30, 15, 500, fill="#333", stroke=BLACK, sw=1.5)
-    s.rect(x + 9, sy + 350 - 48, 33, 97, fill="none", stroke=BLACK, sw=1.5, dash="4,3")
+    s.rect(x + 9, sy + 227, 33, 86, fill="none", stroke=BLACK, sw=1.5, dash="4,3")
     for k in range(3):
         s.line([(x + 5, sy + 520 - k * 170), (x + 5, sy + 450 - k * 170)], stroke=TEAL, sw=2, arrow=True)
     labels = [("wall", sx + 15, sy + 60), (f"wall block, {BLOCK_T} mm", x + 22, sy + 70), ("end stile (2020)", x + 55, sy + 120),
               ("mount (12 mm)", x + 69, sy + 190), ("panel", x + 81, sy + 260),
-              ("supply (on the rail, further in)", x + 25, sy + 330)]
+              ("supply (on the struts, further in)", x + 25, sy + 270)]
     for i, (t, lx, ly2) in enumerate(labels):
         ty = sy + 40 + i * 30
         s.line([(lx, ly2), (sx + 160, ty - 4)], stroke=GREY, sw=1)
