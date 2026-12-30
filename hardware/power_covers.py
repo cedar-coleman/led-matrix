@@ -61,8 +61,10 @@ HOODS = {
 }
 
 # The inlet (measured flange 47.2 x 28.8 mm)
-CUT_W, CUT_H = 47.0, 28.0   # panel cutout (measured), with the body's keyed corners
-KEY = 3.5             # the body's switch end has its two corners chamfered at 45 degrees
+CUT_W, CUT_H = 47.5, 28.0   # panel cutout, from test fits, with the body's keyed corners
+KEY = 5.0             # switch-end chamfers: cut this much off each side of the width (the body's
+                      # flat end measures about 17 mm, so the cutout's is 18)
+KEY_ALONG = 4.5       # ...and run this far along the length
 FLANGE_W, FLANGE_H = CUT_W + 3, CUT_H + 3   # estimated: the flange's lip is wider than the cutout
 CUT_T = 2.0           # panel thickness at the cutout: the snap latches' range
 INLET_DEPTH = 42.0    # body behind the panel plus the crimped spade connectors
@@ -175,7 +177,7 @@ def cutout(h):
     """The keyed cutout, centred on x = z = 0, from y = 0 up to h: CUT_H across x, CUT_W along
     z, with the switch end's corners (low z) chamfered by KEY."""
     x0, x1, z0, z1 = -CUT_H / 2, CUT_H / 2, -CUT_W / 2, CUT_W / 2
-    pts = [(x0, z0 + KEY), (x0 + KEY, z0), (x1 - KEY, z0), (x1, z0 + KEY), (x1, z1), (x0, z1)]
+    pts = [(x0, z0 + KEY_ALONG), (x0 + KEY, z0), (x1 - KEY, z0), (x1, z0 + KEY_ALONG), (x1, z1), (x0, z1)]
     # Drawn in (x, z), extruded along +Z, then turned so the extrusion runs along +y
     return CrossSection([pts]).extrude(h).rotate((-90, 0, 0)).mirror((0, 0, 1))
 

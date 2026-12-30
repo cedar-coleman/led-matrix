@@ -129,8 +129,9 @@ screws into M5 T-nuts** (M4 works too). The box reaches 56 mm back from the stil
 about 9 mm short of the wall, and clears the bumper block on the stile's back. The inlet's
 switch end points toward the panels.
 
-1. Print `inlet_fit_test` and push the inlet into it. The cutout is 47 x 28 mm with the
-   switch end's corners chamfered to match the body. It should snap in with the latches holding and no wobble. If it
+1. Print `inlet_fit_test` and push the inlet into it. The cutout is 47.5 x 28 mm, with
+   the switch end's corners chamfered 5 mm across by 4.5 mm along (an 18 mm flat end) to
+   match the body. To adjust it, change `CUT_W`, `KEY` and `KEY_ALONG` in `power_covers.py`. It should snap in with the latches holding and no wobble. If it
    doesn't, adjust `CUT_W`, `CUT_H` and `KEY` in `power_covers.py` and regenerate.
 2. Crimp the spade connectors onto the three wires and plug them onto the inlet. Then feed the
    wires up through the box and out of the hole in its top, and snap the inlet into the floor.
