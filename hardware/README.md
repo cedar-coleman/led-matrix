@@ -110,15 +110,21 @@ shows them):
 | `inlet_box` | 1 | on its stile face, open side up; no supports |
 | `inlet_lid` | 1 | flat |
 
-**Hoods.** Each one drops straight down over one end of the UHP-500-5 once the wiring is done:
-it's open underneath, and the wires go out through a slot in the end wall that's open at the
-bottom. It covers the terminals and the open strip of case behind them (26 mm back from the
-end, stopping on solid cover before the vent holes). Two ears screw into the strut under that
-end, in the same slot as the supply's own screws: two more **M4 x 8 screws and M4 T-nuts** per
-hood, 113 mm apart across the supply. Centre the supply on the struts so the ears land on
-them. A **zip tie** through the two slits beside the wire slot holds the wires and closes the
-slot's open bottom. The AC hood's slot takes the three AC wires; the DC hood's 44 mm slot takes
-the four 12 AWG feeds and the controller's lead.
+**Hoods.** Each one covers one end of the UHP-500-5: the terminals and the open strip of case
+behind them, reaching 26 mm back from the end and stopping on solid cover before the vent
+holes. It pushes straight down over the end once the wiring is done, with no screws:
+- a hook along the bottom of one side clicks under the case's bottom edge. Put it on the long
+  side **away from the rail** (the side with the supply's screws sits on the rail, so there's
+  no room for it there). If it lands on the rail's side, mirror the STL in the slicer;
+- a ridge under the top drops into the open strip just behind the cover's end edge, so a pull
+  on the wires can't slide the hood off. The strip is 14 mm on the AC end and 19 mm on the DC
+  end, measured from photos: check yours (cover's end edge to the case's end) and set
+  `strip` in `HOODS` if it differs by more than 1 mm;
+- the wires go out through a slot in the end wall that's open at the bottom. A **zip tie**
+  through the two slits beside it holds them and closes the slot. The AC hood's slot takes the
+  three AC wires; the DC hood's 44 mm slot takes the four 12 AWG feeds and the controller's lead.
+
+To take a hood off, pull the hooked side out and lift.
 
 **Inlet box.** It holds the switched, fused IEC inlet on an end stile's **inner** side slot,
 inlet facing down, near the bottom of the wall (the lower tab's end level with the stile's

@@ -10,11 +10,13 @@
   inlet_fit_test a 2 mm plate with the inlet's cutout: print it first (10 minutes) and
                  check the inlet snaps in
 
-The supply lies across the two struts, base on the struts' backs, each end over a strut.
-Each hood is open underneath, so it drops straight down onto the supply after the wiring is
-done. Two ears screw into the same strut slot as the supply's own screws, with M4 screws and
-T-nuts, outside the case's sides. Wires leave through a slot in the end wall that's open at
-the bottom; a zip tie through the slits beside it holds them and closes the slot.
+The supply is screwed to a rail through the two mounting slots along one long side. Each hood
+pushes straight down over one end once the wiring is done: it's open underneath, a hook
+along the bottom of the side away from the rail clicks under the case's bottom edge, and a
+ridge under its top drops into the open strip behind the cover's end edge, so a pull on the
+wires can't slide it off. Wires leave through a slot in the end wall that's open at the
+bottom; a zip tie through the slits beside it holds them and closes the slot. If the hook
+lands on the rail's side, mirror the STL in the slicer.
 
 Hood axes: u along the supply, outward from its end face (u = 0); v across it; w up from
 the base (w = 0 is the strut's back face).
@@ -36,27 +38,26 @@ ROOT = Path(__file__).resolve().parent
 # The supply (Mean Well drawing, checked against the photos)
 PSU_W = 81.0          # case width
 PSU_H = 31.0          # case height
-STRUT_W = 20.0        # the strut under each end
-STRUT_C = 3.0         # strut centre inboard of the case end (the mounting slots' centres)
-SLOT_PLAY = 4.0       # the slots are open-ended and 6 mm long: the strut can sit this much further in
 
 # Hoods
-CLR = 0.6             # clearance each side and over the top: slides on without forcing
-WALL = 2.4            # sides, top, end wall and floor
+CLR = 0.4             # clearance each side: snug, so the hook and the top grip the corner
+TOP_CLR = 0.2         # over the cover: the hook's catch is at the case's bottom face
+WALL = 2.4            # sides, top and end wall
 OVERLAP = 26.0        # how far the hood reaches back over the case from its end. Covers the
-                      # open strip behind each terminal block (14 mm on the AC end, 19 mm on
-                      # the DC end) and stops on solid cover, short of the vent holes
-                      # (25 mm of label on the AC end, about 29 mm on the DC end)
-EAR_T = 4.0           # ear thickness
-EAR_OUT = 13.0        # how far each ear reaches beyond the hood's side
-EAR_HOLE = 4.5        # M4 clearance
-EAR_HOLE_AT = 7.0     # hole centre beyond the hood's side
+                      # open strip behind each terminal block and stops on solid cover, short
+                      # of the vent holes (25 mm of label on the AC end, about 29 mm on the DC end)
+HOOK_IN = 1.6         # hook tip inward of the wall: 1.2 mm under the case's bottom edge, after CLR
+HOOK_H = 2.0          # its height below the base; the lower face is a lead-in chamfer
+RIDGE_H = 1.5         # the ridge under the top, into the open strip
+RIDGE_W = 2.0
+RIDGE_GAP = 0.5       # between the ridge and the cover's end edge
 ZIP_FROM = 4.0        # zip-tie slits' bottom, above the base
 
 HOODS = {
-    #           chamber beyond the end, wire slot width, slot top above the base
-    "hood_ac": dict(reach=22.0, slot_w=10.0, slot_top=22.0),
-    "hood_dc": dict(reach=32.0, slot_w=44.0, slot_top=24.0),
+    # chamber beyond the end, wire slot width, slot top above the base, and the open strip:
+    # the cover's end edge to the case's end (measured from the photos: CHECK with a ruler)
+    "hood_ac": dict(reach=22.0, slot_w=10.0, slot_top=22.0, strip=14.0),
+    "hood_dc": dict(reach=32.0, slot_w=44.0, slot_top=24.0, strip=19.0),
 }
 
 # The inlet (measured flange 47.2 x 28.8 mm)
@@ -100,11 +101,11 @@ def cyl(r, h, axis="z"):
 
 
 # ---------------------------------------------------------------------------- hoods
-def hood(reach, slot_w, slot_top):
-    """In (u, v, w) as x, y, z. Open underneath, so it drops onto the supply after wiring."""
+def hood(reach, slot_w, slot_top, strip):
+    """In (u, v, w) as x, y, z. The hook is on the +v side."""
     iv = PSU_W / 2 + CLR              # inside half-width
     ov = iv + WALL                    # outside half-width
-    top = PSU_H + CLR                 # inside height
+    top = PSU_H + TOP_CLR             # inside height
     u0, u1 = -OVERLAP, reach + WALL   # the hood's ends
     shell = box(u0, -ov, 0, u1, ov, top + WALL)
     shell -= box(u0 - 1, -iv, -1, reach, iv, top)
@@ -114,14 +115,19 @@ def hood(reach, slot_w, slot_top):
     for s in (-1, 1):
         zv = s * (slot_w / 2 + 3 + ZIP_W / 2)
         shell -= box(reach - 1, zv - ZIP_W / 2, ZIP_FROM, u1 + 1, zv + ZIP_W / 2, ZIP_FROM + ZIP_L)
-    # Ears on the strut's centreline, outside the case's sides. Each is chamfered at 45
-    # degrees on its outboard end, so the hood prints standing on its end wall without support.
-    ec = -STRUT_C
-    prof = CrossSection([[(ec - 10, 0), (ec + 12, 0), (ec + 12 - EAR_OUT, EAR_OUT), (ec - 10, EAR_OUT)]])
-    ear = prof.extrude(EAR_T)         # x = u, y = distance beyond the side, z = w
-    ear -= cyl(EAR_HOLE / 2, EAR_T + 2).translate((ec, EAR_HOLE_AT, -1))
-    shell += ear.translate((0, ov, 0))
-    shell += ear.mirror((0, 1, 0)).translate((0, -ov, 0))
+    # Hook: the +v wall carries on below the base, with a catch under the case's bottom edge.
+    # Its lower face slopes, so the case's edge pushes the wall out as the hood goes down.
+    shell += box(u0, iv, -HOOK_H, -0.5, ov, 0)
+    prof = CrossSection([[(iv - HOOK_IN, 0), (iv - HOOK_IN, -0.4), (iv, -HOOK_H), (iv, 0)]])
+    # profile drawn in (v, w); extrude along +Z, then turn so it runs along u
+    hook = prof.extrude(-0.5 - u0).rotate((90, 0, 90)).translate((u0, 0, 0))
+    shell += hook
+    # Ridge under the top, just outboard of the cover's end edge. Its outboard face is
+    # chamfered so it prints (end wall down) without support.
+    r0 = -strip + RIDGE_GAP
+    ridge = CrossSection([[(r0, top), (r0, top - RIDGE_H), (r0 + RIDGE_W, top - RIDGE_H),
+                           (r0 + RIDGE_W + RIDGE_H, top)]]).extrude(2 * iv)
+    shell += ridge.rotate((90, 0, 0)).translate((0, iv, 0))
     return shell
 
 
@@ -232,9 +238,11 @@ def main():
         # The wire slot and its tie slits stay inside the case's width
         assert p["slot_w"] / 2 + 3 + ZIP_W < PSU_W / 2, name
         assert p["slot_top"] < PSU_H, name
+        assert p["strip"] - RIDGE_GAP - RIDGE_W - RIDGE_H > 3, name   # the ridge sits in the strip
+        assert OVERLAP > p["strip"] + 5, name
         write_stl(hood_print_pose(m), out / f"{name}.stl")
         print(f"{name}: {d[0]:.1f} x {d[1]:.1f} x {d[2]:.1f} mm (u, v, w)")
-        shown.append((name, m, ("top", "end wall (wire slot)", "side (ears at the bottom)")))
+        shown.append((name, m, ("top", "end wall (wire slot)", "side (hook along the bottom)")))
     b, pilots, size = inlet_box()
     lid = inlet_lid(pilots, size)
     for name, m in (("inlet_box", b), ("inlet_lid", lid), ("inlet_fit_test", inlet_fit_test())):
