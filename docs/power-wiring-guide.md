@@ -124,7 +124,7 @@ full output from 115 V up, so it runs from a US outlet as it comes.
 
 ### Mounting and cooling
 
-The supply screws across the frame's first two struts with four M4 x 8 screws and T-nuts
+The supply screws across the frame's middle two struts with four M4 x 8 screws and T-nuts
 through its slots (`assembly-guide.md` section 6), with printed hoods over both ends
 (`hardware/README.md`). Mean Well rates it for its full 80 A only when it's bolted to an
 aluminium plate 450 × 450 × 3 mm; without the plate, at 115 V, it's good for about 60%

@@ -381,8 +381,8 @@ def panel_detail():
 RAIL_L = 1220             # 48 in of 2020, uncut, between the end stiles
 STILES = (10, 1250)       # end stiles' left edges: the frame is 1260 mm wide, 10 mm in each side
 STILE_Y, STILE_L = 5, 470
-STRUTS = (495, 721, 845)  # struts' left edges, between the seam rails, clear of the ribbons
-SUPPLY_X = 502            # the UHP-500-5's left end, across the first two struts (226 mm apart)
+STRUTS = (415, 495, 721, 845)  # struts' left edges, between the seam rails, clear of the ribbons
+SUPPLY_X = 502            # the UHP-500-5's left end, across the two middle struts (226 mm apart)
 SUPPLY_L, SUPPLY_W = 232, 81
 SUPPLY_CY = 240           # centred between the seam rails
 BLOCKS_X = 656            # the two power blocks side by side from here
@@ -449,9 +449,9 @@ def mounting():
         s.circle(f(x), py + 85, 4, fill="white", stroke=ORANGE)
     notes = [
         "Positions from the wall's left edge, seen from behind:",
-        "struts 505, 731 and 855 mm (centres); supply 502-734 mm, between the rails;",
+        "struts 425, 505, 731, 855 mm (centres); supply 502-734 mm, between the rails;",
         "blocks 656-784 mm on the lower rail, between mount screws (orange).",
-        "Supply: four M4 screws through its slots into T-nuts in the two left struts.",
+        "Supply: four M4 screws through its slots into T-nuts in the two middle struts.",
         "Hoods over both ends; their ears screw into the same struts.",
         "Blocks: M3 screws through their 4 mm holes into M3 T-nuts.",
         "Fuses: 25 A inline on each +V feed, close to the supply.",
@@ -546,12 +546,12 @@ def frame():
         (lambda x, y: s.rect(x - 11, y - 12, 22, 24, fill="none", stroke=TEAL, sw=2, dash="5,3"),
          f"printed wall blocks, {BLOCK_T} mm, behind the end stiles: keyhole hanger at the top, bumper at the bottom"),
         (lambda x, y: s.add(f'<polygon points="{x - 8},{y + 8} {x + 8},{y + 8} {x - 8},{y - 8}" fill="#666"/>'),
-         "corner bracket (14): 2 at each rail-stile joint, 1 at each end of each strut"),
+         "corner bracket (16): 2 at each rail-stile joint, 1 at each end of each strut"),
     ]
     for i, (draw, text) in enumerate(items):
         draw(ox + 10, ky + i * 32)
         s.text(ox + 30, ky + i * 32 + 5, text, size=15, anchor="start")
-    s.text(ox, ky + 5 * 32 + 10, "4 x 48 in 2020: 2 seam rails (1220, uncut), 2 end stiles (470), 3 struts (140). "
+    s.text(ox, ky + 5 * 32 + 10, "4 x 48 in 2020: 2 seam rails (1220, uncut), 2 end stiles (470), 4 struts (140). "
            "Frame 1260 mm wide, 10 mm inside the wall each side.", size=15, anchor="start")
     # side section through a seam at an end stile
     sx, sy = 1460, 120

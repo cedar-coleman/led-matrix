@@ -112,7 +112,7 @@ shows them):
 
 **Hoods.** Each one covers one end of the UHP-500-5: the terminals and the open strip of case
 behind them, reaching 26 mm back from the end and stopping on solid cover before the vent
-holes. The supply sits across the frame's first two struts, so each end is over a strut.
+holes. The supply sits across the frame's middle two struts, so each end is over a strut.
 - It drops straight down over the end once the wiring is done: it's open underneath, and the
   wires go out through a slot in the end wall that's open at the bottom.
 - Two ears screw into the strut under that end, in the same slot as the supply's own screws:
@@ -125,13 +125,12 @@ holes. The supply sits across the frame's first two struts, so each end is over 
 **Inlet box.** It holds the switched, fused IEC inlet on an end stile's **inner** side slot,
 inlet facing down, near the bottom of the wall (the lower tab's end level with the stile's
 bottom end puts the inlet about 21 mm above the panels' bottom edge). Two tabs take **M5 x 8
-screws into M5 T-nuts** (M4 works too). The box reaches 61 mm back from the stile's front,
-about 4 mm short of the wall, and clears the bumper block on the stile's back. The inlet's
+screws into M5 T-nuts** (M4 works too). The box reaches 56 mm back from the stile's front,
+about 9 mm short of the wall, and clears the bumper block on the stile's back. The inlet's
 switch end points toward the panels.
 
-1. Print `inlet_fit_test` and push the inlet into it. The cutout is 29.5 x 52.5 mm with
-   the switch end's corners chamfered to match the body, sized from a test fit to leave 0.5
-   to 1 mm for the latches. It should snap in with the latches holding and no wobble. If it
+1. Print `inlet_fit_test` and push the inlet into it. The cutout is 47 x 28 mm with the
+   switch end's corners chamfered to match the body. It should snap in with the latches holding and no wobble. If it
    doesn't, adjust `CUT_W`, `CUT_H` and `KEY` in `power_covers.py` and regenerate.
 2. Crimp the spade connectors onto the three wires and plug them onto the inlet. Then feed the
    wires up through the box and out of the hole in its top, and snap the inlet into the floor.

@@ -61,7 +61,7 @@ HOODS = {
 }
 
 # The inlet (measured flange 47.2 x 28.8 mm)
-CUT_W, CUT_H = 52.5, 29.5   # panel cutout, from a test fit: the body plus 0.5 to 1 mm for the latches
+CUT_W, CUT_H = 47.0, 28.0   # panel cutout (measured), with the body's keyed corners
 KEY = 3.5             # the body's switch end has its two corners chamfered at 45 degrees
 FLANGE_W, FLANGE_H = CUT_W + 3, CUT_H + 3   # estimated: the flange's lip is wider than the cutout
 CUT_T = 2.0           # panel thickness at the cutout: the snap latches' range
@@ -73,7 +73,7 @@ BOX_WALL = 2.5
 MOUNT_T = 4.0         # the wall against the stile, and its tabs
 IN_X = 42.0           # inside, across (the inlet's short side)
 INLET_X = MOUNT_T + FLANGE_H / 2 + 1.0   # inlet centre: nearer the stile, clear of the lid bosses
-IN_Z = 56.0           # inside, toward the wall (the inlet's long side): the box ends about 4 mm
+IN_Z = 51.0           # inside, toward the wall (the inlet's long side): the box ends about 9 mm
                       # short of the wall
 IN_Y = INLET_DEPTH + 6.0
 TAB_L = 16.0          # each tab beyond the box, along the stile

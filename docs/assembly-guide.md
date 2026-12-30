@@ -140,8 +140,8 @@ places of supplies A and B:
 ![2020 frame](diagrams/frame.svg)
 
 A flat ladder of 2020, all in one plane directly behind the panels: two end stiles, two seam
-rails between them, and three short struts between the rails. Printed blocks hold it 45 mm off
-the wall; the supply rides on two of the struts and the power blocks on the back of the lower
+rails between them, and four short struts between the rails. Printed blocks hold it 45 mm off
+the wall; the supply rides on the middle two struts and the power blocks on the back of the lower
 rail, in that gap, so nothing shows below or beside the screen. It takes four 48 in lengths.
 
 **Why it is built this way.** Each mount carries its share of the panels' weight at the
@@ -157,15 +157,15 @@ made for.
   in from the top and bottom, so they don't show. The frame is 1260 mm wide.
 - **Seam rails:** 2020, 48 in (1220 mm), uncut, centred on the two row seams, butted between
   the end stiles.
-- **Struts:** 2020, 140 mm, between the seam rails, centred 505, 731 and 855 mm from the
-  wall's left edge (seen from behind; left edges 495, 721 and 845 mm). They tie the rails at a
-  fixed spacing, and the first two, 226 mm apart between centres, carry the UHP-500-5 across
-  its four mounting slots. **Not on the vertical seams:** each row's HUB75 ribbons cross the
-  seams at mid-height, and the frame is only 12 mm behind the panel backs. These three spots
-  are clear of every ribbon, header and power socket. Cut all three to exactly the same
+- **Struts:** 2020, 140 mm, between the seam rails, centred 425, 505, 731 and 855 mm from the
+  wall's left edge (seen from behind; left edges 415, 495, 721 and 845 mm). They tie the rails
+  at a fixed spacing, and the middle two, 226 mm apart between centres, carry the UHP-500-5
+  across its four mounting slots. **Not on the vertical seams:** each row's HUB75 ribbons cross the
+  seams at mid-height, and the frame is only 12 mm behind the panel backs. These four spots
+  are clear of every ribbon, header and power socket. Cut all four to exactly the same
   length: one that's long or short bows the rails.
 - **Corner brackets:** in the inside corners, bolted into the side slots of the two pieces
-  they join: two at each rail-stile joint (8), one at each end of each strut (6).
+  they join: two at each rail-stile joint (8), one at each end of each strut (8).
 - **Junction mounts** (printed parts in [`hardware/`](../hardware/README.md)). Each panel has
   six M3 posts on its back (brass inserts): one near each corner and one at the middle of
   each long edge. Measured with a caliper, the plastic back stops about 2 mm short of the
@@ -250,7 +250,7 @@ made for.
     resting on the wall.
 
   ![Wall blocks](diagrams/wall-blocks.png)
-- **Power:** the UHP-500-5 across the first two struts, between the seam rails (502 to 734 mm
+- **Power:** the UHP-500-5 across the middle two struts, between the seam rails (502 to 734 mm
   from the wall's left edge, seen from behind, AC end on the left), and the two blocks on the
   lower rail's back, 656 to 784 mm, between the mount screws and just below the supply's DC
   end, as in [the mounting drawing](diagrams/mounting.svg). Panel leads run from each panel's
@@ -260,7 +260,7 @@ made for.
 | --- | --- | --- |
 | Seam rail | 2 | 1220 mm (uncut) |
 | End stile | 2 | 470 mm (both from one length) |
-| Strut | 3 | 140 mm (from the fourth length, or one from an offcut) |
+| Strut | 4 | 140 mm (from the fourth length and offcuts) |
 
 | Hardware | Quantity |
 | --- | --- |
@@ -275,7 +275,7 @@ made for.
 | M5 x 8 screws and M5 drop-in T-nuts (inlet box to an end stile) | 2 |
 | M3 x 8 screws (inlet box lid, into the plastic) | 4 |
 | M3 drop-in T-nuts for 2020 and M3 x 8 screws (power blocks to the rail) | 4 |
-| Right-angle 2020 corner brackets with their T-nuts and screws | 14 |
+| Right-angle 2020 corner brackets with their T-nuts and screws | 16 |
 | Pan-head wall screws (#8 or #10) with anchors rated well above 10 kg | 2 |
 
 **Test-fit first.** The post spacing comes from caliper photos, good to a few tenths of a
@@ -359,7 +359,7 @@ What Mean Well's datasheet says about it:
 
 Recommended mount, as in the drawings:
 
-1. **Across the first two struts** (centres 505 and 731 mm), between the seam rails, base on
+1. **Across the middle two struts** (centres 505 and 731 mm), between the seam rails, base on
    the struts' backs: an **M4 x 8 screw into a T-nut** through each of the four slots, the
    supply centred on the struts. AC end on the left, towards the inlet box.
 2. **No plate.** The wall's firmware limit (2 supplies x 24 A at 85%, about 41 A) stays inside
@@ -407,7 +407,7 @@ size and contents before ordering. Links reused from DJDevon3's build are marked
 
 | Part | For | Qty | Link | Check |
 | --- | --- | --- | --- | --- |
-| 2020 extrusion, 48 in (1220 mm), with right-angle corner brackets | 2 seam rails, 2 end stiles (470 mm), 3 struts (140 mm) | 4 lengths, 14 brackets | your 4 x 48 in set | Cut square with a metal-cutting blade; the struts' length sets the rails' spacing |
+| 2020 extrusion, 48 in (1220 mm), with right-angle corner brackets | 2 seam rails, 2 end stiles (470 mm), 4 struts (140 mm) | 4 lengths, 16 brackets | your 4 x 48 in set | Cut square with a metal-cutting blade; the struts' length sets the rails' spacing |
 | M5 drop-in T-nuts for 2020, and M5 x 30 and short M5 screws | Wall blocks into the end stiles (6), supply adapters onto the rail (4) | 1 pack | any 2020 supplier | |
 | M3 drop-in T-nuts for 2020, and M3 x 8 screws | Power blocks onto the rail | 4 | any 2020 supplier | The blocks' 4 mm holes take M3 |
 | Pan-head wall screws (#8 or #10, head 9.5 mm or less) and anchors rated well above 10 kg | The two keyhole hangers | 2 | any hardware store | Into studs where you can |

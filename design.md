@@ -108,7 +108,7 @@ The LED wall (1.28 m wide) is smaller than the chalkboard it replaces, so the ta
   the two LRS-100-5 supplies (see Power above)
 - HUB75 ribbons: panels usually ship with short ones; rows need 2 to 3 slightly longer ones
 - Mounting: a flat 2020 ladder directly behind the panels (two end stiles, two seam rails,
-  three struts), held 45 mm off the wall by printed blocks; the UHP-500-5 screws across two
+  four struts), held 45 mm off the wall by printed blocks; the UHP-500-5 screws across two
   of the struts and the power blocks ride on the lower rail's back
   (`docs/assembly-guide.md` section 6, `hardware/`)
 - Optional: smoked acrylic or diffuser film (softens pixels, raises perceived contrast)
