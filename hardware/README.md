@@ -96,3 +96,43 @@ Build them again with:
 ```sh
 .tools/cad-venv/bin/python hardware/jigs.py
 ```
+
+## Supply terminal hoods and the AC inlet box
+
+`power_covers.py` writes five more parts (print in PETG; `docs/diagrams/power-covers.png`
+shows them):
+
+| Part | Qty | Prints |
+| --- | --- | --- |
+| `hood_ac` | 1 | standing on its end wall, as the STL is oriented; no supports |
+| `hood_dc` | 1 | the same |
+| `inlet_fit_test` | 1 | flat, 10 minutes: **print this first** |
+| `inlet_box` | 1 | on its stile face, open side up; no supports |
+| `inlet_lid` | 1 | flat |
+
+**Hoods.** Each one drops straight down over one end of the UHP-500-5 once the wiring is done:
+it's open underneath, and the wires go out through a slot in the end wall that's open at the
+bottom. It covers the terminals and the open strip of case behind them (26 mm back from the
+end, stopping on solid cover before the vent holes). Two ears screw into the strut under that
+end, in the same slot as the supply's own screws: two more **M4 x 8 screws and M4 T-nuts** per
+hood, 113 mm apart across the supply. Centre the supply on the struts so the ears land on
+them. A **zip tie** through the two slits beside the wire slot holds the wires and closes the
+slot's open bottom. The AC hood's slot takes the three AC wires; the DC hood's 44 mm slot takes
+the four 12 AWG feeds and the controller's lead.
+
+**Inlet box.** It holds the switched, fused IEC inlet on an end stile's **inner** side slot,
+inlet facing down, near the bottom of the wall (the lower tab's end level with the stile's
+bottom end puts the inlet about 21 mm above the panels' bottom edge). Two tabs take **M5 x 8
+screws into M5 T-nuts** (M4 works too). The box reaches 55 mm back from the stile's front,
+about 10 mm short of the wall, and clears the bumper block on the stile's back.
+
+1. Print `inlet_fit_test` and push the inlet into it. It should snap in with its latches
+   holding and no wobble. If it won't go, or it's loose, measure the inlet's body just behind
+   the flange, set `CUT_W` and `CUT_H` in `power_covers.py` (both are currently guesses from
+   the photos: 45.0 x 27.0 mm) and regenerate.
+2. Crimp the spade connectors onto the three wires and plug them onto the inlet. Then feed the
+   wires up through the box and out of the hole in its top, and snap the inlet into the floor.
+3. Zip-tie the wires through the two slots beside the top hole, so a pull on them can't reach
+   the spades. Screw the box to the stile, then close it with the lid and four **M3 x 8**
+   screws (they thread straight into the printed holes).
+4. For the right-hand stile, mirror `inlet_box` and `inlet_lid` in the slicer.

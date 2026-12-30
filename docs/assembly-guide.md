@@ -300,8 +300,9 @@ Recommended mount, as in the drawings:
    screws through their 4 mm holes into M3 T-nuts. The fuse holders hang on their wires
    close to the supplies; tie them to the rail.
 4. **AC:** a switched IEC inlet on an end stile near the bottom edge, where you can reach it under
-   the panels, or one cord with an inline switch. Cover the supplies' AC terminals (bought
-   covers, or printed ones in PETG/ASA) and clamp the cord to a stile.
+   the panels, held in the printed `inlet_box`. For the UHP-500-5, the printed `hood_ac` and
+   `hood_dc` cover its terminals (see "Supply terminal hoods and the AC inlet box" in
+   `hardware/README.md`).
 5. **Keep the gap open** at the top, bottom and sides: air rises from below the wall, behind
    the frame and past the supplies. Each supply has about 12 mm between it and the wall; put
    nothing on its mesh.
