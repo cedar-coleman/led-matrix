@@ -123,13 +123,14 @@ the four 12 AWG feeds and the controller's lead.
 **Inlet box.** It holds the switched, fused IEC inlet on an end stile's **inner** side slot,
 inlet facing down, near the bottom of the wall (the lower tab's end level with the stile's
 bottom end puts the inlet about 21 mm above the panels' bottom edge). Two tabs take **M5 x 8
-screws into M5 T-nuts** (M4 works too). The box reaches 55 mm back from the stile's front,
-about 10 mm short of the wall, and clears the bumper block on the stile's back.
+screws into M5 T-nuts** (M4 works too). The box reaches 61 mm back from the stile's front,
+about 4 mm short of the wall, and clears the bumper block on the stile's back. The inlet's
+switch end points toward the panels.
 
-1. Print `inlet_fit_test` and push the inlet into it. It should snap in with its latches
-   holding and no wobble. If it won't go, or it's loose, measure the inlet's body just behind
-   the flange, set `CUT_W` and `CUT_H` in `power_covers.py` (both are currently guesses from
-   the photos: 45.0 x 27.0 mm) and regenerate.
+1. Print `inlet_fit_test` and push the inlet into it. The cutout is 29.5 x 52.5 mm with
+   the switch end's corners chamfered to match the body, sized from a test fit to leave 0.5
+   to 1 mm for the latches. It should snap in with the latches holding and no wobble. If it
+   doesn't, adjust `CUT_W`, `CUT_H` and `KEY` in `power_covers.py` and regenerate.
 2. Crimp the spade connectors onto the three wires and plug them onto the inlet. Then feed the
    wires up through the box and out of the hole in its top, and snap the inlet into the floor.
 3. Zip-tie the wires through the two slots beside the top hole, so a pull on them can't reach

@@ -60,8 +60,9 @@ HOODS = {
 }
 
 # The inlet (measured flange 47.2 x 28.8 mm)
-FLANGE_W, FLANGE_H = 47.2, 28.8
-CUT_W, CUT_H = 45.0, 27.0   # panel cutout: CHECK WITH inlet_fit_test BEFORE PRINTING THE BOX
+CUT_W, CUT_H = 52.5, 29.5   # panel cutout, from a test fit: the body plus 0.5 to 1 mm for the latches
+KEY = 3.5             # the body's switch end has its two corners chamfered at 45 degrees
+FLANGE_W, FLANGE_H = CUT_W + 3, CUT_H + 3   # estimated: the flange's lip is wider than the cutout
 CUT_T = 2.0           # panel thickness at the cutout: the snap latches' range
 INLET_DEPTH = 42.0    # body behind the panel plus the crimped spade connectors
 
@@ -69,9 +70,10 @@ INLET_DEPTH = 42.0    # body behind the panel plus the crimped spade connectors
 # face toward the wall (the stile is 20 mm deep; the wall is about 65 mm from its front).
 BOX_WALL = 2.5
 MOUNT_T = 4.0         # the wall against the stile, and its tabs
-IN_X = 40.0           # inside, across (the inlet's 29 mm flange side)
-INLET_X = MOUNT_T + CUT_H / 2 + 3.0   # inlet centre: nearer the stile, clear of the lid bosses
-IN_Z = 50.0           # inside, toward the wall (the inlet's 47 mm side)
+IN_X = 42.0           # inside, across (the inlet's short side)
+INLET_X = MOUNT_T + FLANGE_H / 2 + 1.0   # inlet centre: nearer the stile, clear of the lid bosses
+IN_Z = 56.0           # inside, toward the wall (the inlet's long side): the box ends about 4 mm
+                      # short of the wall
 IN_Y = INLET_DEPTH + 6.0
 TAB_L = 16.0          # each tab beyond the box, along the stile
 TAB_HOLE = 5.5        # M5 clearance (M4 works too)
@@ -141,9 +143,8 @@ def inlet_box():
         b -= cyl(TAB_HOLE / 2, MOUNT_T + 2, "x").translate((-1, hy, SLOT_Z))
     # Gusset where the top tab meets the box (the bottom one would foul the inlet's flange)
     b += CrossSection([[(0, 0), (5, 0), (0, 5)]]).extrude(20.0).translate((MOUNT_T, oy, 0))
-    # The inlet's cutout in the floor, centred under the box's inside
-    cx, cz = INLET_X, BOX_WALL + IN_Z / 2
-    b -= box(cx - CUT_H / 2, -1, cz - CUT_W / 2, cx + CUT_H / 2, CUT_T + 1, cz + CUT_W / 2)
+    # The inlet's keyed cutout in the floor, switch end toward the stile's front (z = 0)
+    b -= cutout(CUT_T + 2).translate((INLET_X, -1, BOX_WALL + IN_Z / 2))
     # Lid screw bosses in the four corners of the open side
     pilots = []
     for y0 in (CUT_T, oy - BOX_WALL - BOSS):
@@ -169,9 +170,19 @@ def inlet_lid(pilots, size):
     return lid
 
 
+def cutout(h):
+    """The keyed cutout, centred on x = z = 0, from y = 0 up to h: CUT_H across x, CUT_W along
+    z, with the switch end's corners (low z) chamfered by KEY."""
+    x0, x1, z0, z1 = -CUT_H / 2, CUT_H / 2, -CUT_W / 2, CUT_W / 2
+    pts = [(x0, z0 + KEY), (x0 + KEY, z0), (x1 - KEY, z0), (x1, z0 + KEY), (x1, z1), (x0, z1)]
+    # Drawn in (x, z), extruded along +Z, then turned so the extrusion runs along +y
+    return CrossSection([pts]).extrude(h).rotate((-90, 0, 0)).mirror((0, 0, 1))
+
+
 def inlet_fit_test():
-    t = box(0, 0, 0, CUT_W + 12, CUT_H + 12, CUT_T)
-    t -= box(6, 6, -1, 6 + CUT_W, 6 + CUT_H, CUT_T + 1)
+    t = box(0, 0, 0, CUT_H + 12, CUT_T, CUT_W + 12)
+    t -= cutout(CUT_T + 2).translate(((CUT_H + 12) / 2, -1, (CUT_W + 12) / 2))
+    return t.rotate((-90, 0, 0))
     return t
 
 
@@ -236,6 +247,7 @@ def main():
     assert INLET_X - CUT_H / 2 > MOUNT_T + 1
     assert INLET_X + CUT_H / 2 < size[0] - BOSS_DEPTH - 1.5, (INLET_X + CUT_H / 2, size[0] - BOSS_DEPTH)
     assert INLET_X - FLANGE_H / 2 > MOUNT_T + 0.5
+    assert IN_Z > CUT_W + 2 and size[2] <= 62, size
     shown.append(("inlet_box", b, ("stile face, tabs up/down", "from the open (lid) side", "top: wire exit and zip-tie slots")))
     preview(shown, ROOT.parent / "docs" / "diagrams" / "power-covers.png")
 
